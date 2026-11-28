@@ -1,0 +1,68 @@
+name = "C149Main"
+version = "0.1.0"
+defaultTargets = ["C149Proofs"]
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc4"
+
+[[lean_lib]]
+name = "C149Proofs"
+srcDir = "proofs"
+roots = ["LeanPool.C149"]
+
+[[lean_lib]]
+name = "ChallengeAlgebraic"
+
+[[lean_lib]]
+name = "SolutionAlgebraic"
+
+[[lean_lib]]
+name = "ChallengeOptimizer"
+
+[[lean_lib]]
+name = "SolutionOptimizer"
+
+[[lean_lib]]
+name = "ChallengeQubit"
+
+[[lean_lib]]
+name = "SolutionQubit"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "ChallengeEnvelope"
+
+[[lean_lib]]
+name = "SolutionEnvelope"
+
+[[lean_lib]]
+name = "ChallengeAllocation"
+
+[[lean_lib]]
+name = "SolutionAllocation"
+
+[[lean_lib]]
+name = "AuditAlgebraic"
+
+[[lean_lib]]
+name = "AuditAllocation"
+
+[[lean_lib]]
+name = "AuditEnvelope"
+
+[[lean_lib]]
+name = "AuditOptimizer"
+
+[[lean_lib]]
+name = "AuditQubit"
+
+[[lean_lib]]
+name = "AuditMain"

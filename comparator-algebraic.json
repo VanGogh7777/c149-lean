@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ChallengeAlgebraic",
+  "solution_module": "SolutionAlgebraic",
+  "theorem_names": [
+    "C149Pilot.Algebraic.graph_isRationalSemialgebraic",
+    "C149Pilot.Algebraic.profile_isAlgebraic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

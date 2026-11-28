@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C149.GeneralPhysicalProfileLimit.four_physical_profiles_tendsto_palomar",
+    "C149.GeneralPhysicalLocalUniform.four_physical_profiles_locallyUniformlyOn_palomar",
+    "C149.FullInfiniteInputEndpoint.physical_infinite_input_tendsto_palomar",
+    "C149.GeneralProfileAttainment.exists_profile_maximizer",
+    "C149.GeneralProfileRegularity.profile_lipschitzOn",
+    "C149.GeneralProfileRegularity.profile_ratio_antitone",
+    "C149.LabelDiagonalAttainers.exists_labelDiagonal_exact_profile_path_palomar",
+    "C149.GeneralRateProfile.profile_mono_budget",
+    "C149.GeneralRateProfile.profile_zero",
+    "C149.GeneralRawPadding.product_output_le_profile",
+    "C149.GeneralSaturation.profile_le_sharp_cap_trace_one",
+    "C149PortBinding.pilot_noise",
+    "C149PortBinding.noisy_output"
+  ],
+  "definition_names": [
+    "C149Pilot.Noise.SourceNoise",
+    "C149.DRE44.PhysicalProfileSupremum.noisyOutputValue"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

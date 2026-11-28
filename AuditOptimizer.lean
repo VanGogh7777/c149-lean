@@ -1,0 +1,9 @@
+module
+
+import SolutionOptimizer
+
+#print axioms C149Pilot.Optimizer.exists_simultaneous_optimizer_and_dual
+#print axioms C149Pilot.Optimizer.profile_isGreatest_nestedDualValues
+#print axioms C149Pilot.Optimizer.nativeFixedValue_isLeast_dual
+#print axioms C149PortBinding.fixed_generator_dual
+#print axioms C149PortBinding.effect_sandwich

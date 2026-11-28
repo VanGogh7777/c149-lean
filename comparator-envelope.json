@@ -1,0 +1,30 @@
+{
+  "challenge_module": "ChallengeEnvelope",
+  "solution_module": "SolutionEnvelope",
+  "theorem_names": [
+    "C149Pilot.Envelope.contact_unique",
+    "C149Pilot.Envelope.least_concave_majorant",
+    "C149Pilot.Envelope.profile_upper",
+    "C149Pilot.Envelope.physical_attainment",
+    "C149PortBinding.pilot_noise",
+    "C149PortBinding.noisy_output",
+    "C149PortBinding.angle_maximum",
+    "C149PortBinding.qubit_d",
+    "C149PortBinding.mass_derivative",
+    "C149PortBinding.spectral_controls"
+  ],
+  "definition_names": [
+    "C149Pilot.Noise.SourceNoise",
+    "C149.DRE44.PhysicalProfileSupremum.noisyOutputValue",
+    "C149.DRE44.QubitPhysicalProfileLower.angleMaximum",
+    "C149.GeneralQubitScalar.Params.d",
+    "C149.GeneralQubitScalar.Params.mp",
+    "C149.GeneralQubitScalar.Params.fromK"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

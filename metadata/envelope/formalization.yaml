@@ -1,0 +1,110 @@
+version: v0.4
+project:
+  name: Condition-number envelope for the leading information profile
+  description: A least concave majorant of the qubit profile bounds the leading information profiles of finite
+    faithful helpers under the condition-number budget. Each envelope point admits a finite attaining helper
+    whose spectrum can depend on the point and is then fixed before taking the physical limit.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Mark Gladden
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - 81P45
+  - 94A17
+sources:
+- title: Unequal-noise information profiles with a prescribed quantum helper spectrum
+  authors:
+  - Mark Gladden
+  type: original-proof
+  relationship: other
+  location: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  note: States the condition-number envelope and the spectrum tailored to an input in Theorem 3.
+- title: The Generalized Wielandt Inequality in Inner Product Spaces
+  authors:
+  - Minghua Lin
+  - Gord Sinnamon
+  type: paper
+  id: https://arxiv.org/abs/1201.6294v1
+  relationship: background
+  note: Appendix B.2 uses the weighted angle inequality to bound the angles of paired planes.
+- title: Dissipation of information in channels with input constraints
+  authors:
+  - Yury Polyanskiy
+  - Yihong Wu
+  type: paper
+  id: https://arxiv.org/abs/1405.3629v3
+  relationship: background
+  note: Nonlinear contraction curves provide context for the envelope and concavification in Section 5.
+status:
+  scope: Theorem 3, including the upper bound and point-dependent attainment.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.35.0-rc4, pinned Mathlib, and Lean Lake Comparator
+    prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
+fidelity:
+  divergences: K > 1, 0 < c < 1, 0 < alpha < beta. The upper bound holds for any fixed helper within the condition
+    budget. The attained finite helper may depend on the requested point and is chosen before the admissible
+    noise and input paths.
+review:
+  status: agent-reviewed
+  notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
+    and NanoDa comparison for each of its six configurations.
+alignment:
+  statements:
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Envelope.contact_unique
+    module: SolutionEnvelope
+    status: proved
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Envelope.least_concave_majorant
+    module: SolutionEnvelope
+    status: proved
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Envelope.profile_upper
+    module: SolutionEnvelope
+    status: proved
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Envelope.physical_attainment
+    module: SolutionEnvelope
+    status: proved
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.pilot_noise
+    module: SolutionEnvelope
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.noisy_output
+    module: SolutionEnvelope
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.angle_maximum
+    module: SolutionEnvelope
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.qubit_d
+    module: SolutionEnvelope
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.mass_derivative
+    module: SolutionEnvelope
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.spectral_controls
+    module: SolutionEnvelope
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.

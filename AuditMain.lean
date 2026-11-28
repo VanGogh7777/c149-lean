@@ -1,0 +1,17 @@
+module
+
+import Solution
+
+#print axioms C149.GeneralPhysicalProfileLimit.four_physical_profiles_tendsto_palomar
+#print axioms C149.GeneralPhysicalLocalUniform.four_physical_profiles_locallyUniformlyOn_palomar
+#print axioms C149.FullInfiniteInputEndpoint.physical_infinite_input_tendsto_palomar
+#print axioms C149.GeneralProfileAttainment.exists_profile_maximizer
+#print axioms C149.GeneralProfileRegularity.profile_lipschitzOn
+#print axioms C149.GeneralProfileRegularity.profile_ratio_antitone
+#print axioms C149.LabelDiagonalAttainers.exists_labelDiagonal_exact_profile_path_palomar
+#print axioms C149.GeneralRateProfile.profile_mono_budget
+#print axioms C149.GeneralRateProfile.profile_zero
+#print axioms C149.GeneralRawPadding.product_output_le_profile
+#print axioms C149.GeneralSaturation.profile_le_sharp_cap_trace_one
+#print axioms C149PortBinding.pilot_noise
+#print axioms C149PortBinding.noisy_output

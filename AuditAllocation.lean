@@ -1,0 +1,30 @@
+module
+
+import SolutionAllocation
+
+#print axioms C149Pilot.Allocation.repeated_profile_eq_allocationValue
+#print axioms C149Pilot.Allocation.repeated_profile_isGreatest
+#print axioms C149Pilot.Allocation.four_physical_profiles_tendsto_allocationValue
+#print axioms C149Pilot.Allocation.allocationValue_saturation
+#print axioms C149Pilot.Allocation.certified_anchor
+#print axioms C149Pilot.Allocation.rank_four_unique_crossing
+#print axioms C149Pilot.Allocation.four_variant_rankFour_tendsto
+#print axioms C149Pilot.Allocation.source_rankFour_quantitative_certificate
+#print axioms C149Pilot.Allocation.four_variant_rankEight_control_tendsto
+#print axioms C149Pilot.Allocation.allocationValue_eq_contactLine_iff_integer_closed
+#print axioms C149Pilot.Allocation.allocationValue_adjacent
+#print axioms C149Pilot.Allocation.allocationValue_uniform_rounding
+#print axioms C149Pilot.Allocation.actual_rounding_coefficient_pos
+#print axioms C149PortBinding.native_noise
+#print axioms C149PortBinding.noisy_output
+#print axioms C149PortBinding.angle_maximum
+#print axioms C149PortBinding.qubit_d
+#print axioms C149PortBinding.mass_derivative
+#print axioms C149PortBinding.fixed_control_curve
+#print axioms C149PortBinding.fixed_controls
+#print axioms C149PortBinding.finite_candidate_maximum
+#print axioms C149PortBinding.rounding_coefficient
+#print axioms C149PortBinding.rank_four_asymmetric
+#print axioms C149PortBinding.rank_four_curve
+#print axioms C149PortBinding.anchor_gap
+#print axioms C149PortBinding.trace_loss_coefficient

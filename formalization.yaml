@@ -1,0 +1,125 @@
+version: v0.4
+project:
+  name: Leading information profile for a fixed quantum helper spectrum
+  description: The scaled noisy information profile converges to a compact compatible-rate optimum for each
+    fixed finite faithful trace-one helper in the stated preparation model. The formal results relate the exact
+    and budget variants and the faithful and supported variants. They cover finite and infinite input-rate
+    limits and local uniformity on compact input sets at fixed preparation and helper.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Mark Gladden
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - 81P45
+  - 94A17
+sources:
+- title: Unequal-noise information profiles with a prescribed quantum helper spectrum
+  authors:
+  - Mark Gladden
+  type: original-proof
+  relationship: other
+  location: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  note: States the prescribed-spectrum profile limit in Theorem 1 and the accompanying attainment and
+    regularity claims.
+- title: Conditional contraction coefficients and their applications to quantum networks
+  authors:
+  - Christoph Hirche
+  - Ian George
+  - Theshani Nuradha
+  - Mark M. Wilde
+  type: paper
+  id: https://arxiv.org/abs/2608.27171v1
+  relationship: background
+  note: Section 2.2 supplies the equal-reference-marginal contraction context relevant to the fixed-helper
+    profile.
+- title: Perturbation Theory for Quantum Information
+  authors:
+  - Michael R. Grace
+  - Saikat Guha
+  type: paper
+  id: https://arxiv.org/abs/2106.05533v3
+  relationship: background
+  note: Perturbative context for the moving-pair limit in Section 3.
+status:
+  scope: Theorem 1 and the specified profile attainment and regularity claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.35.0-rc4, pinned Mathlib, and Lean Lake Comparator
+    prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
+fidelity:
+  divergences: Finite faithful trace-one helper and preparation controls fixed before the noise limit. Canonical
+    nonorthogonal pair and actual SourceNoise. All four physical variants. Positive finite rate for the label-diagonal
+    attaining path. Zero and infinite input-ratio limits separately proved. Locally uniform in finite nonnegative
+    input, with fixed helper and preparations.
+review:
+  status: agent-reviewed
+  notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
+    and NanoDa comparison for each of its six configurations.
+alignment:
+  statements:
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralPhysicalProfileLimit.four_physical_profiles_tendsto_palomar
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralPhysicalLocalUniform.four_physical_profiles_locallyUniformlyOn_palomar
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.FullInfiniteInputEndpoint.physical_infinite_input_tendsto_palomar
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralProfileAttainment.exists_profile_maximizer
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralProfileRegularity.profile_lipschitzOn
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralProfileRegularity.profile_ratio_antitone
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, and Appendix A.3–A.4, pp. 9–10
+      (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.LabelDiagonalAttainers.exists_labelDiagonal_exact_profile_path_palomar
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralRateProfile.profile_mono_budget
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralRateProfile.profile_zero
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralRawPadding.product_output_le_profile
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149.GeneralSaturation.profile_le_sharp_cap_trace_one
+    module: Solution
+    status: proved
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.pilot_noise
+    module: Solution
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.noisy_output
+    module: Solution
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.

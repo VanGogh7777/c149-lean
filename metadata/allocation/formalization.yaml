@@ -1,0 +1,214 @@
+version: v0.4
+project:
+  name: Exact finite allocation for a repeated quantum helper spectrum
+  description: Under the paper's sufficient anchor hypotheses, the leading profile of a repeated two-point
+    helper spectrum equals the finite allocation optimum for every nonnegative input rate. The helper repetition
+    count is fixed before the physical limit. The selected statements include the stated specializations at
+    the explicit rank controls. Under the sufficient anchor, the finite allocation reaches the contact line
+    exactly at the specified grid points on the closed contact interval. The formal results give the rounding
+    error uniformly on compact interior subsets and the positive leading rounding coefficient.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Mark Gladden
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - 81P45
+  - 94A17
+sources:
+- title: Unequal-noise information profiles with a prescribed quantum helper spectrum
+  authors:
+  - Mark Gladden
+  type: original-proof
+  relationship: other
+  location: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+    6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  note: States the repeated-spectrum allocation under the sufficient anchor and the finite-rank and rounding
+    conclusions.
+- title: Two subspaces
+  authors:
+  - Paul R. Halmos
+  type: paper
+  id: https://doi.org/10.1090/S0002-9947-1969-0251519-5
+  relationship: background
+  note: The two-projection geometry underlies the matched plane decomposition in Appendix C.2.
+- title: Jensen's operator inequality
+  authors:
+  - Frank Hansen
+  - Gert K. Pedersen
+  type: paper
+  id: https://arxiv.org/abs/math/0204049v1
+  relationship: background
+  note: The inverse-compression inequality in Appendix C.2 is an operator-Jensen application.
+status:
+  scope: Theorem 4 and the selected rank controls of §6.1. The contact-grid and rounding claims in §6.2 and
+    Appendix C.6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.35.0-rc4, pinned Mathlib, and Lean Lake Comparator
+    prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
+fidelity:
+  divergences: Positive N fixed before noise vanishes, repeated two-point spectrum, actual printed sufficient
+    anchor. Explicit rank controls are specializations at the paper's controls and the crossing uniqueness
+    is local to the stated interval. Under the actual printed anchor. The grid equality uses the closed contact
+    interval, the uniform remainder uses compact interior subsets, and the large-N asymptotic follows the fixed-N
+    noise limit.
+review:
+  status: agent-reviewed
+  notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
+    and NanoDa comparison for each of its six configurations.
+alignment:
+  statements:
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.repeated_profile_eq_allocationValue
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.repeated_profile_isGreatest
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.four_physical_profiles_tendsto_allocationValue
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.allocationValue_saturation
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.certified_anchor
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.rank_four_unique_crossing
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.four_variant_rankFour_tendsto
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.source_rankFour_quantitative_certificate
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.four_variant_rankEight_control_tendsto
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.allocationValue_eq_contactLine_iff_integer_closed
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.allocationValue_adjacent
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.allocationValue_uniform_rounding
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Allocation.actual_rounding_coefficient_pos
+    module: SolutionAllocation
+    status: proved
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.native_noise
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.noisy_output
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.angle_maximum
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.qubit_d
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.mass_derivative
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.fixed_control_curve
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.fixed_controls
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.finite_candidate_maximum
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.rounding_coefficient
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.rank_four_asymmetric
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.rank_four_curve
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.anchor_gap
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
+      6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.trace_loss_coefficient
+    module: SolutionAllocation
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.

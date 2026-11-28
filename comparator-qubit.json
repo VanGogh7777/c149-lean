@@ -1,0 +1,34 @@
+{
+  "challenge_module": "ChallengeQubit",
+  "solution_module": "SolutionQubit",
+  "theorem_names": [
+    "C149Pilot.Qubit.profile_eq_sixBranchValue",
+    "C149Pilot.Qubit.four_physical_profiles_tendsto_sixBranchValue",
+    "C149Pilot.Qubit.four_physical_profiles_tendsto_product",
+    "C149Pilot.Qubit.six_source_branches",
+    "C149Pilot.Qubit.H_equalfloor_initial",
+    "C149Pilot.Qubit.H_equalfloor_middle",
+    "C149Pilot.Qubit.H_equalfloor_plateau",
+    "C149Pilot.Qubit.H_tracial",
+    "C149Pilot.Qubit.H_strict_gain",
+    "C149Pilot.Qubit.H_not_concaveOn",
+    "C149PortBinding.native_noise",
+    "C149PortBinding.noisy_output",
+    "C149PortBinding.angle_maximum",
+    "C149PortBinding.qubit_d",
+    "C149PortBinding.inverse_capacity"
+  ],
+  "definition_names": [
+    "C149.DRE41.FixedOutputUmegaki.SourceNoise",
+    "C149.DRE44.PhysicalProfileSupremum.noisyOutputValue",
+    "C149.DRE44.QubitPhysicalProfileLower.angleMaximum",
+    "C149.GeneralQubitScalar.Params.d",
+    "C149.GeneralQubitScalar.Params.capInv"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

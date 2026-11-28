@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Algebraic structure of the optimum leading information profile
+  description: In fixed finite nonempty helper dimension, the graph of the actual capped-rate profile is rational
+    semialgebraic on its physical parameter domain. The value is algebraic for algebraic entries of the helper
+    matrix and algebraic scalar controls and budget.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Mark Gladden
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - 81P45
+  - 94A17
+sources:
+- title: Unequal-noise information profiles with a prescribed quantum helper spectrum
+  authors:
+  - Mark Gladden
+  type: original-proof
+  relationship: other
+  location: C149 v0.6, Appendix D.3, p. 17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  note: States semialgebraicity and algebraic values for the leading capped-rate optimum in Appendix D.3.
+- title: 'Algorithms in Real Algebraic Geometry: A Survey'
+  authors:
+  - Saugata Basu
+  type: paper
+  id: https://arxiv.org/abs/1409.1534v1
+  relationship: background
+  note: Theorem 2.1 supplies quantifier-elimination context for the polynomial encoding in Appendix D.3.
+- title: 'Transcendental properties of entropy-constrained sets: Part II'
+  authors:
+  - Vjosa Blakaj
+  - Chokri Manai
+  type: paper
+  id: https://arxiv.org/abs/2302.09645v2
+  relationship: background
+  note: Finite-noise entropy geometry explains the distinction between the leading optimum and full entropy
+    level sets.
+status:
+  scope: The leading optimizer graph and algebraic value claims in Appendix D.3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.35.0-rc4, pinned Mathlib, and Lean Lake Comparator
+    prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
+fidelity:
+  divergences: Fixed finite nonempty dimension and the leading capped-rate problem. For algebraic values, the
+    real and imaginary helper matrix entries and scalar controls and budget are algebraic.
+review:
+  status: agent-reviewed
+  notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
+    and NanoDa comparison for each of its six configurations.
+alignment:
+  statements:
+  - source: C149 v0.6, Appendix D.3, p. 17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Algebraic.graph_isRationalSemialgebraic
+    module: SolutionAlgebraic
+    status: proved
+  - source: C149 v0.6, Appendix D.3, p. 17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Algebraic.profile_isAlgebraic
+    module: SolutionAlgebraic
+    status: proved

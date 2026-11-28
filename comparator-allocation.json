@@ -1,0 +1,53 @@
+{
+  "challenge_module": "ChallengeAllocation",
+  "solution_module": "SolutionAllocation",
+  "theorem_names": [
+    "C149Pilot.Allocation.repeated_profile_eq_allocationValue",
+    "C149Pilot.Allocation.repeated_profile_isGreatest",
+    "C149Pilot.Allocation.four_physical_profiles_tendsto_allocationValue",
+    "C149Pilot.Allocation.allocationValue_saturation",
+    "C149Pilot.Allocation.certified_anchor",
+    "C149Pilot.Allocation.rank_four_unique_crossing",
+    "C149Pilot.Allocation.four_variant_rankFour_tendsto",
+    "C149Pilot.Allocation.source_rankFour_quantitative_certificate",
+    "C149Pilot.Allocation.four_variant_rankEight_control_tendsto",
+    "C149Pilot.Allocation.allocationValue_eq_contactLine_iff_integer_closed",
+    "C149Pilot.Allocation.allocationValue_adjacent",
+    "C149Pilot.Allocation.allocationValue_uniform_rounding",
+    "C149Pilot.Allocation.actual_rounding_coefficient_pos",
+    "C149PortBinding.native_noise",
+    "C149PortBinding.noisy_output",
+    "C149PortBinding.angle_maximum",
+    "C149PortBinding.qubit_d",
+    "C149PortBinding.mass_derivative",
+    "C149PortBinding.fixed_control_curve",
+    "C149PortBinding.fixed_controls",
+    "C149PortBinding.finite_candidate_maximum",
+    "C149PortBinding.rounding_coefficient",
+    "C149PortBinding.rank_four_asymmetric",
+    "C149PortBinding.rank_four_curve",
+    "C149PortBinding.anchor_gap",
+    "C149PortBinding.trace_loss_coefficient"
+  ],
+  "definition_names": [
+    "C149.DRE41.FixedOutputUmegaki.SourceNoise",
+    "C149.DRE44.PhysicalProfileSupremum.noisyOutputValue",
+    "C149.DRE44.QubitPhysicalProfileLower.angleMaximum",
+    "C149.GeneralQubitScalar.Params.d",
+    "C149.GeneralQubitScalar.Params.mp",
+    "C149.DRE44.FixedAnchorSupport.H",
+    "C149.CertifiedPrintedAnchor.control",
+    "C149.GeneralAllocationScalar.finiteAllocation",
+    "C149.GeneralAllocationTaylor.coefficient",
+    "C149.RankFourSwitch.asymmetric",
+    "C149Pilot.Allocation.rankFourAt",
+    "C149DRE43AnchorRounding.roundingGap",
+    "C149.DRE43TraceScalar.chi"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

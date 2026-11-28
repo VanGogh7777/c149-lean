@@ -1,0 +1,21 @@
+{
+  "challenge_module": "ChallengeOptimizer",
+  "solution_module": "SolutionOptimizer",
+  "theorem_names": [
+    "C149Pilot.Optimizer.exists_simultaneous_optimizer_and_dual",
+    "C149Pilot.Optimizer.profile_isGreatest_nestedDualValues",
+    "C149Pilot.Optimizer.nativeFixedValue_isLeast_dual",
+    "C149PortBinding.fixed_generator_dual",
+    "C149PortBinding.effect_sandwich"
+  ],
+  "definition_names": [
+    "C149.ComparisonEffects.dualObjective",
+    "C149.ComparisonEffects.sandwich"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
