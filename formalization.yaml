@@ -21,6 +21,7 @@ sources:
   authors:
   - Mark Gladden
   type: paper
+  id: https://github.com/VanGogh7777/c149-lean/blob/6c8692af7997d84c59712e14bc4d19ec93893386/paper/c149_manuscript_v0_6_finaldraft.pdf
   relationship: formalizes
   location: C149 v0.6, §2, Eq. (2), p. 2 and §3, Theorem 1, Eqs. (11)–(13), p. 3, with the label-diagonal
     realization in §3 and Appendix A. Covers the prescribed faithful trace-one helper, all four physical
