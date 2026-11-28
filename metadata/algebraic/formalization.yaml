@@ -1,9 +1,9 @@
 version: v0.4
 project:
   name: Algebraic structure of the optimum leading information profile
-  description: In fixed finite nonempty helper dimension, the graph of the actual capped-rate profile is rational
-    semialgebraic on its physical parameter domain. The value is algebraic for algebraic entries of the helper
-    matrix and algebraic scalar controls and budget.
+  description: In fixed finite nonempty helper dimension, the graph of the actual capped-rate profile
+    is rational semialgebraic on its physical parameter domain. The value is algebraic for algebraic entries
+    of the helper matrix and algebraic scalar controls and budget.
   authors:
   - Mark Gladden
   license: Apache-2.0
@@ -11,18 +11,19 @@ project:
   - Mark Gladden
 classification:
   arxiv:
-  - quant-ph
-  - math-ph
+  - math.AG
   msc2020:
-  - 81P45
-  - 94A17
+  - 14P10
+  - 90C23
 sources:
 - title: Unequal-noise information profiles with a prescribed quantum helper spectrum
   authors:
   - Mark Gladden
-  type: original-proof
-  relationship: other
-  location: C149 v0.6, Appendix D.3, p. 17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  type: paper
+  relationship: formalizes
+  location: C149 v0.6, Appendix D.3, p. 17, for the rational semialgebraic graph of the fixed-dimensional
+    leading capped-rate optimum and its algebraic values when all parameters, including the real and imaginary
+    helper entries, are algebraic.
   note: States semialgebraicity and algebraic values for the leading capped-rate optimum in Appendix D.3.
 - title: 'Algorithms in Real Algebraic Geometry: A Survey'
   authors:
@@ -52,13 +53,13 @@ automation:
     prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
   notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
 fidelity:
-  divergences: Fixed finite nonempty dimension and the leading capped-rate problem. For algebraic values, the
-    real and imaginary helper matrix entries and scalar controls and budget are algebraic.
+  divergences: Fixed finite nonempty dimension and the leading capped-rate problem. For algebraic values,
+    the real and imaginary helper matrix entries and scalar controls and budget are algebraic.
 review:
   status: agent-reviewed
   notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
-    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
-    and NanoDa comparison for each of its six configurations.
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed
+    Lean and NanoDa comparison for each of its six configurations.
 alignment:
   statements:
   - source: C149 v0.6, Appendix D.3, p. 17 (paper/c149_manuscript_v0_6_finaldraft.pdf).

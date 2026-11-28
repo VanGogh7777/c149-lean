@@ -1,9 +1,9 @@
 version: v0.4
 project:
   name: Explicit leading information profile for a qubit helper
-  description: The prescribed-spectrum qubit helper has a six-branch leading information profile with explicit
-    transition points and formulas. The comparison covers the stated equal-floor and tracial cases, nonconcavity
-    in the strict regime, and the physical limits under the stated model.
+  description: The prescribed-spectrum qubit helper has a six-branch leading information profile with
+    explicit transition points and formulas. The comparison covers the stated equal-floor and tracial
+    cases, nonconcavity in the strict regime, and the physical limits under the stated model.
   authors:
   - Mark Gladden
   license: Apache-2.0
@@ -12,19 +12,20 @@ project:
 classification:
   arxiv:
   - quant-ph
-  - math-ph
   msc2020:
-  - 81P45
-  - 94A17
+  - 81P47
+  - 81P17
 sources:
 - title: Unequal-noise information profiles with a prescribed quantum helper spectrum
   authors:
   - Mark Gladden
-  type: original-proof
-  relationship: other
-  location: C149 v0.6, Theorem 2 and section 4.1, p. 4, equations (19)–(23) (paper/c149_manuscript_v0_6_finaldraft.pdf).
-  note: States the explicit six-branch qubit profile, its comparison curves and the contact formulas
-    in Theorem 2 and Section 4.1.
+  type: paper
+  relationship: formalizes
+  location: C149 v0.6, §4, Theorem 2 and §4.1, p. 4, Eqs. (19)–(23), together with the physical leading-limit
+    context of Theorem 1, §3, p. 3. Covers the six branches, equal floors and tracial cases, four physical
+    qubit limits, and the commuting comparison and strict gain under their stated premises.
+  note: States the explicit six-branch qubit profile, its comparison curves and the contact formulas in
+    Theorem 2 and Section 4.1.
 - title: Contraction coefficients for noisy quantum channels
   authors:
   - Fumio Hiai
@@ -52,14 +53,14 @@ automation:
     prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
   notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
 fidelity:
-  divergences: Prescribed qubit helper. Complete branch evaluation for nonnegative rates, with special equal-floor
-    and tracial cases separately identified. The commuting comparison requires block commutation with
-    the helper. Strict controls apply to the nonconcavity and strict gain statements.
+  divergences: Prescribed qubit helper. Complete branch evaluation for nonnegative rates, with special
+    equal-floor and tracial cases separately identified. The commuting comparison requires block commutation
+    with the helper. Strict controls apply to the nonconcavity and strict gain statements.
 review:
   status: agent-reviewed
   notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
-    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
-    and NanoDa comparison for each of its six configurations.
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed
+    Lean and NanoDa comparison for each of its six configurations.
 alignment:
   statements:
   - source: C149 v0.6, Theorem 2 and section 4.1, p. 4, equations (19)–(23) (paper/c149_manuscript_v0_6_finaldraft.pdf).

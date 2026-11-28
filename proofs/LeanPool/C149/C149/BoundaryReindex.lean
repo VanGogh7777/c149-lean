@@ -77,7 +77,8 @@ open C003B.QuantumEntropy
 variable {r : Type*} [Fintype r] [DecidableEq r]
 local notation "K" => C149.BoundaryComplement.H r
 
-theorem ordered_spectral_decomposition (τ : Matrix K K ℂ) (hτ : τ.PosDef)
+/-- A normalized spectral decomposition retaining the indices of both extrema. -/
+theorem ordered_spectral_decomposition_with_extrema (τ : Matrix K K ℂ) (hτ : τ.PosDef)
     (hτt : (trace τ).re=1) :
     ∃ m M t u v : ℝ, ∃ E : Matrix r r ℂ,
       ∃ U : unitary (Matrix K K ℂ),
@@ -85,6 +86,8 @@ theorem ordered_spectral_decomposition (τ : Matrix K K ℂ) (hτ : τ.PosDef)
       u^2+v^2=1 ∧ t*u^2=M ∧ t*v^2=m ∧
       E.PosDef ∧ (trace (marginal t u v E)).re=1 ∧
       τ=rotate U (marginal t u v E) ∧
+      (∃ i, m = hτ.isHermitian.eigenvalues i) ∧
+      (∃ j, M = hτ.isHermitian.eigenvalues j) ∧
       (∀ z, m ≤ hτ.isHermitian.eigenvalues z) ∧
       (∀ z, hτ.isHermitian.eigenvalues z ≤ M) := by
   let ell := hτ.isHermitian.eigenvalues
@@ -142,8 +145,24 @@ theorem ordered_spectral_decomposition (τ : Matrix K K ℂ) (hτ : τ.PosDef)
       Matrix.one_mul] at hτt
     exact hτt
   exact ⟨m,M,t,u,v,E,U,hm,hmM,rfl,ht,hu,hv,hs,htu,htv,hE,htrace,
-    hspec,hmin,hmax⟩
+    hspec,⟨im,rfl⟩,⟨iM,rfl⟩,hmin,hmax⟩
 
+
+#print axioms ordered_spectral_decomposition_with_extrema
+
+theorem ordered_spectral_decomposition (τ : Matrix K K ℂ) (hτ : τ.PosDef)
+    (hτt : (trace τ).re=1) :
+    ∃ m M t u v : ℝ, ∃ E : Matrix r r ℂ,
+      ∃ U : unitary (Matrix K K ℂ),
+      0 < m ∧ m ≤ M ∧ t=M+m ∧ 0 < t ∧ 0 < u ∧ 0 < v ∧
+      u^2+v^2=1 ∧ t*u^2=M ∧ t*v^2=m ∧
+      E.PosDef ∧ (trace (marginal t u v E)).re=1 ∧
+      τ=rotate U (marginal t u v E) ∧
+      (∀ z, m ≤ hτ.isHermitian.eigenvalues z) ∧
+      (∀ z, hτ.isHermitian.eigenvalues z ≤ M) := by
+  obtain ⟨m,M,t,u,v,E,U,hm,hmM,htEq,ht,hu,hv,hs,htu,htv,hE,htrace,hspec,
+    _,_,hmin,hmax⟩ := ordered_spectral_decomposition_with_extrema τ hτ hτt
+  exact ⟨m,M,t,u,v,E,U,hm,hmM,htEq,ht,hu,hv,hs,htu,htv,hE,htrace,hspec,hmin,hmax⟩
 
 theorem ordered_spectral_decomposition_attained (τ : Matrix K K ℂ) (hτ : τ.PosDef)
     (hτt : (trace τ).re=1) :
@@ -157,63 +176,11 @@ theorem ordered_spectral_decomposition_attained (τ : Matrix K K ℂ) (hτ : τ.
       τ=rotate U (marginal t u v E) ∧
       (∀ z, m ≤ hτ.isHermitian.eigenvalues z) ∧
       (∀ z, hτ.isHermitian.eigenvalues z ≤ M) := by
-  let ell := hτ.isHermitian.eigenvalues
-  obtain ⟨im,iM,hij,hmin,hmax⟩ := extreme_distinct (k:=r) ell
-  let m := ell im
-  let M := ell iM
-  have hm : 0 < m := hτ.eigenvalues_pos im
-  have hM : 0 < M := hτ.eigenvalues_pos iM
-  have hmM : m ≤ M := hmin iM
-  have hab : (Sum.inl (0 : Fin 2) : K) ≠ .inl 1 := by simp
-  obtain ⟨σ,hσM,hσm⟩ := two_point_perm (.inl 0 : K) (.inl 1) iM im hab hij.symm
-  let P := permUnitary σ
-  let U₀ := hτ.isHermitian.eigenvectorUnitary
-  let U := U₀ * star P
-  let ell' : K → ℝ := ell ∘ σ
-  let t := M+m
-  let u := Real.sqrt (M/t)
-  let v := Real.sqrt (m/t)
-  let E := Matrix.diagonal (fun i : r => (ell' (.inr i) : ℂ))
-  obtain ⟨ht,hu,hv,hs,htu,htv⟩ :=
-    C149.BoundarySpectralAligned.normalized_extremes M m hM hm
-  have hE : E.PosDef := by
-    apply Matrix.PosDef.diagonal
-    intro z
-    simpa [E,ell'] using hτ.eigenvalues_pos (σ (.inr z))
-  have hdiag : Matrix.diagonal (fun i : K => (ell' i : ℂ)) =
-      marginal t u v E :=
-    C149.BoundarySpectralAligned.diagonal_blocks ell' t u v
-      (by simpa [ell',hσM,M,m,t,u,v] using htu.symm)
-      (by simpa [ell',hσm,M,m,t,u,v] using htv.symm)
-  have hspec : τ=rotate U (marginal t u v E) := by
-    rw [rotate, ← hdiag]
-    change τ = conjStarAlgAut ℂ _ (U₀ * star P)
-      (Matrix.diagonal (fun i : K => (ell' i : ℂ)))
-    rw [conjStarAlgAut_mul_apply]
-    have hperm := perm_diagonal σ ell
-    have hrev : conjStarAlgAut ℂ _ (star P)
-        (Matrix.diagonal (fun i : K => (ell' i : ℂ))) =
-        Matrix.diagonal (fun i : K => (ell i : ℂ)) := by
-      calc
-        conjStarAlgAut ℂ _ (star P)
-            (Matrix.diagonal (fun i : K => (ell' i : ℂ))) =
-          conjStarAlgAut ℂ _ (star P)
-            (conjStarAlgAut ℂ _ P (Matrix.diagonal (fun i : K => (ell i : ℂ)))) := by
-              exact congrArg (conjStarAlgAut ℂ _ (star P)) hperm.symm
-        _ = conjStarAlgAut ℂ _ (star P * P)
-              (Matrix.diagonal (fun i : K => (ell i : ℂ))) := by
-              exact (conjStarAlgAut_mul_apply (star P) P _).symm
-        _ = Matrix.diagonal (fun i : K => (ell i : ℂ)) := by simp
-    rw [hrev]
-    exact hτ.isHermitian.spectral_theorem
-  have htrace : (trace (marginal t u v E)).re=1 := by
-    have hU : star (U : Matrix K K ℂ) * U=1 := coe_star_mul_self U
-    rw [hspec,rotate,conjStarAlgAut_apply,Matrix.trace_mul_cycle,hU,
-      Matrix.one_mul] at hτt
-    exact hτt
-  exact ⟨m,M,t,u,v,E,U,im,iM,rfl,rfl,hm,hmM,rfl,ht,hu,hv,hs,htu,htv,hE,htrace,
+  obtain ⟨m,M,t,u,v,E,U,hm,hmM,htEq,ht,hu,hv,hs,htu,htv,hE,htrace,hspec,
+    ⟨im,him⟩,⟨iM,hiM⟩,hmin,hmax⟩ :=
+    ordered_spectral_decomposition_with_extrema τ hτ hτt
+  exact ⟨m,M,t,u,v,E,U,im,iM,him,hiM,hm,hmM,htEq,ht,hu,hv,hs,htu,htv,hE,htrace,
     hspec,hmin,hmax⟩
-
 
 #print axioms ordered_spectral_decomposition_attained
 

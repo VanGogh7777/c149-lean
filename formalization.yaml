@@ -1,10 +1,10 @@
 version: v0.4
 project:
   name: Leading information profile for a fixed quantum helper spectrum
-  description: The scaled noisy information profile converges to a compact compatible-rate optimum for each
-    fixed finite faithful trace-one helper in the stated preparation model. The formal results relate the exact
-    and budget variants and the faithful and supported variants. They cover finite and infinite input-rate
-    limits and local uniformity on compact input sets at fixed preparation and helper.
+  description: The scaled noisy information profile converges to a compact compatible-rate optimum for
+    each fixed finite faithful trace-one helper in the stated preparation model. The formal results relate
+    the exact and budget variants and the faithful and supported variants. They cover finite and infinite
+    input-rate limits and local uniformity on compact input sets at fixed preparation and helper.
   authors:
   - Mark Gladden
   license: Apache-2.0
@@ -13,17 +13,18 @@ project:
 classification:
   arxiv:
   - quant-ph
-  - math-ph
   msc2020:
-  - 81P45
-  - 94A17
+  - 81P47
+  - 81P17
 sources:
 - title: Unequal-noise information profiles with a prescribed quantum helper spectrum
   authors:
   - Mark Gladden
-  type: original-proof
-  relationship: other
-  location: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  type: paper
+  relationship: formalizes
+  location: C149 v0.6, §2, Eq. (2), p. 2 and §3, Theorem 1, Eqs. (11)–(13), p. 3, with the label-diagonal
+    realization in §3 and Appendix A. Covers the prescribed faithful trace-one helper, all four physical
+    variants, finite and infinite input-ratio limits, local uniformity, attainment, regularity and bounds.
   note: States the prescribed-spectrum profile limit in Theorem 1 and the accompanying attainment and
     regularity claims.
 - title: Conditional contraction coefficients and their applications to quantum networks
@@ -57,15 +58,15 @@ automation:
     prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
   notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
 fidelity:
-  divergences: Finite faithful trace-one helper and preparation controls fixed before the noise limit. Canonical
-    nonorthogonal pair and actual SourceNoise. All four physical variants. Positive finite rate for the label-diagonal
-    attaining path. Zero and infinite input-ratio limits separately proved. Locally uniform in finite nonnegative
-    input, with fixed helper and preparations.
+  divergences: Finite faithful trace-one helper and preparation controls fixed before the noise limit.
+    Canonical nonorthogonal pair and actual SourceNoise. All four physical variants. Positive finite rate
+    for the label-diagonal attaining path. Zero and infinite input-ratio limits separately proved. Locally
+    uniform in finite nonnegative input, with fixed helper and preparations.
 review:
   status: agent-reviewed
   notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
-    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
-    and NanoDa comparison for each of its six configurations.
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed
+    Lean and NanoDa comparison for each of its six configurations.
 alignment:
   statements:
   - source: C149 v0.6, Theorem 1, section 3, p. 3, equations (11)–(13) (paper/c149_manuscript_v0_6_finaldraft.pdf).
@@ -92,8 +93,7 @@ alignment:
     lean: C149.GeneralProfileRegularity.profile_ratio_antitone
     module: Solution
     status: proved
-  - source: C149 v0.6, Theorem 1, section 3, p. 3, and Appendix A.3–A.4, pp. 9–10
-      (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  - source: C149 v0.6, Theorem 1, section 3, p. 3, and Appendix A.3–A.4, pp. 9–10 (paper/c149_manuscript_v0_6_finaldraft.pdf).
     lean: C149.LabelDiagonalAttainers.exists_labelDiagonal_exact_profile_path_palomar
     module: Solution
     status: proved

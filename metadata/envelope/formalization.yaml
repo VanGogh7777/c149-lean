@@ -1,9 +1,9 @@
 version: v0.4
 project:
   name: Condition-number envelope for the leading information profile
-  description: A least concave majorant of the qubit profile bounds the leading information profiles of finite
-    faithful helpers under the condition-number budget. Each envelope point admits a finite attaining helper
-    whose spectrum can depend on the point and is then fixed before taking the physical limit.
+  description: A least concave majorant of the qubit profile bounds the leading information profiles of
+    finite faithful helpers under the condition-number budget. Each envelope point admits a finite attaining
+    helper whose spectrum can depend on the point and is then fixed before taking the physical limit.
   authors:
   - Mark Gladden
   license: Apache-2.0
@@ -12,17 +12,18 @@ project:
 classification:
   arxiv:
   - quant-ph
-  - math-ph
   msc2020:
-  - 81P45
-  - 94A17
+  - 81P47
+  - 26A51
 sources:
 - title: Unequal-noise information profiles with a prescribed quantum helper spectrum
   authors:
   - Mark Gladden
-  type: original-proof
-  relationship: other
-  location: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  type: paper
+  relationship: formalizes
+  location: C149 v0.6, §5, Theorem 3, p. 4, Eqs. (24)–(27) and Appendix B.2, pp. 11–12, covering the unique
+    contact, the least concave majorant, the condition-number upper bound, and a point-dependent attaining
+    finite helper.
   note: States the condition-number envelope and the spectrum tailored to an input in Theorem 3.
 - title: The Generalized Wielandt Inequality in Inner Product Spaces
   authors:
@@ -52,14 +53,14 @@ automation:
     prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
   notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
 fidelity:
-  divergences: K > 1, 0 < c < 1, 0 < alpha < beta. The upper bound holds for any fixed helper within the condition
-    budget. The attained finite helper may depend on the requested point and is chosen before the admissible
-    noise and input paths.
+  divergences: K > 1, 0 < c < 1, 0 < alpha < beta. The upper bound holds for any fixed helper within the
+    condition budget. The attained finite helper may depend on the requested point and is chosen before
+    the admissible noise and input paths.
 review:
   status: agent-reviewed
   notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
-    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
-    and NanoDa comparison for each of its six configurations.
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed
+    Lean and NanoDa comparison for each of its six configurations.
 alignment:
   statements:
   - source: C149 v0.6, Theorem 3, section 5, p. 4, equations (24)–(27) (paper/c149_manuscript_v0_6_finaldraft.pdf).

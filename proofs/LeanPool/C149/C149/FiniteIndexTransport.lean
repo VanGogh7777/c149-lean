@@ -229,68 +229,8 @@ theorem regularizedRatio_reindex (e : a ≃ b)
 
 namespace ExactSource
 open Unitary Equiv C149.PhysicalHS C149.BoundaryComplement C149.BoundaryComplementTransport
-open scoped Topology
-variable {k : Type*} [Fintype k] [DecidableEq k]
-
-private theorem two_point_perm (a b i j : k) (hab : a ≠ b) (hij : i ≠ j) :
-    ∃ σ : Equiv.Perm k, σ a = i ∧ σ b = j := by
-  let p := Equiv.swap a i
-  let q := Equiv.swap (p b) j
-  refine ⟨p.trans q, ?_, ?_⟩
-  · have hp : p a = i := Equiv.swap_apply_left a i
-    have hpb : p b ≠ i := by
-      intro h
-      apply hab
-      apply p.injective
-      rw [h, hp]
-    simp only [Equiv.trans_apply, hp]
-    exact Equiv.swap_apply_of_ne_of_ne hpb.symm hij
-  · simp only [Equiv.trans_apply]
-    exact Equiv.swap_apply_left (p b) j
-
-private theorem extreme_distinct (ell : (Fin 2 ⊕ k) → ℝ) :
-    ∃ i j : Fin 2 ⊕ k, i ≠ j ∧
-      (∀ z, ell i ≤ ell z) ∧ (∀ z, ell z ≤ ell j) := by
-  obtain ⟨i, _, hmin⟩ := Finset.exists_min_image Finset.univ ell Finset.univ_nonempty
-  obtain ⟨j, _, hmax⟩ := Finset.exists_max_image Finset.univ ell Finset.univ_nonempty
-  by_cases hij : i = j
-  · subst j
-    have hconst (z : Fin 2 ⊕ k) : ell z = ell i :=
-      le_antisymm (hmax z (Finset.mem_univ z)) (hmin z (Finset.mem_univ z))
-    refine ⟨.inl 0,.inl 1, by simp, ?_, ?_⟩
-    · intro z
-      rw [hconst (.inl 0),hconst z]
-    · intro z
-      rw [hconst (.inl 1),hconst z]
-  · exact ⟨i,j,hij,fun z => hmin z (Finset.mem_univ z),
-      fun z => hmax z (Finset.mem_univ z)⟩
-
-private def permUnitary (σ : Equiv.Perm k) : unitary (Matrix k k ℂ) :=
-  ⟨σ.permMatrix ℂ, by
-    rw [Unitary.mem_iff]
-    constructor
-    · rw [star_eq_conjTranspose, Matrix.conjTranspose_permMatrix]
-      rw [← Matrix.permMatrix_mul]
-      simp
-    · rw [star_eq_conjTranspose, Matrix.conjTranspose_permMatrix]
-      rw [← Matrix.permMatrix_mul]
-      simp⟩
-
-private theorem perm_diagonal (σ : Equiv.Perm k) (ell : k → ℝ) :
-    conjStarAlgAut ℂ _ (permUnitary σ)
-      (Matrix.diagonal (fun a : k => (ell a : ℂ))) =
-      Matrix.diagonal (fun a : k => (ell (σ a) : ℂ)) := by
-  rw [Unitary.conjStarAlgAut_apply]
-  ext a b
-  simp [permUnitary, Matrix.mul_apply, Matrix.diagonal_apply,
-    Matrix.conjTranspose_permMatrix, Equiv.Perm.permMatrix]
-  split_ifs with hab <;> simp [hab]
-
-#print axioms perm_diagonal
-
-open C149.PhysicalHS C149.BoundaryComplement C149.BoundaryComplementTransport
 open C003B.QuantumEntropy
-
+open scoped Topology
 variable {r : Type*} [Fintype r] [DecidableEq r]
 local notation "K" => C149.BoundaryComplement.H r
 
@@ -305,63 +245,8 @@ theorem ordered_spectral_decomposition_exact (τ : Matrix K K ℂ) (hτ : τ.Pos
       (∃ i, m = hτ.isHermitian.eigenvalues i) ∧
       (∃ j, M = hτ.isHermitian.eigenvalues j) ∧
       (∀ z, m ≤ hτ.isHermitian.eigenvalues z) ∧
-      (∀ z, hτ.isHermitian.eigenvalues z ≤ M) := by
-  let ell := hτ.isHermitian.eigenvalues
-  obtain ⟨im,iM,hij,hmin,hmax⟩ := extreme_distinct (k:=r) ell
-  let m := ell im
-  let M := ell iM
-  have hm : 0 < m := hτ.eigenvalues_pos im
-  have hM : 0 < M := hτ.eigenvalues_pos iM
-  have hmM : m ≤ M := hmin iM
-  have hab : (Sum.inl (0 : Fin 2) : K) ≠ .inl 1 := by simp
-  obtain ⟨σ,hσM,hσm⟩ := two_point_perm (.inl 0 : K) (.inl 1) iM im hab hij.symm
-  let P := permUnitary σ
-  let U₀ := hτ.isHermitian.eigenvectorUnitary
-  let U := U₀ * star P
-  let ell' : K → ℝ := ell ∘ σ
-  let t := M+m
-  let u := Real.sqrt (M/t)
-  let v := Real.sqrt (m/t)
-  let E := Matrix.diagonal (fun i : r => (ell' (.inr i) : ℂ))
-  obtain ⟨ht,hu,hv,hs,htu,htv⟩ :=
-    C149.BoundarySpectralAligned.normalized_extremes M m hM hm
-  have hE : E.PosDef := by
-    apply Matrix.PosDef.diagonal
-    intro z
-    simpa [E,ell'] using hτ.eigenvalues_pos (σ (.inr z))
-  have hdiag : Matrix.diagonal (fun i : K => (ell' i : ℂ)) =
-      marginal t u v E :=
-    C149.BoundarySpectralAligned.diagonal_blocks ell' t u v
-      (by simpa [ell',hσM,M,m,t,u,v] using htu.symm)
-      (by simpa [ell',hσm,M,m,t,u,v] using htv.symm)
-  have hspec : τ=rotate U (marginal t u v E) := by
-    rw [rotate, ← hdiag]
-    change τ = conjStarAlgAut ℂ _ (U₀ * star P)
-      (Matrix.diagonal (fun i : K => (ell' i : ℂ)))
-    rw [conjStarAlgAut_mul_apply]
-    have hperm := perm_diagonal σ ell
-    have hrev : conjStarAlgAut ℂ _ (star P)
-        (Matrix.diagonal (fun i : K => (ell' i : ℂ))) =
-        Matrix.diagonal (fun i : K => (ell i : ℂ)) := by
-      calc
-        conjStarAlgAut ℂ _ (star P)
-            (Matrix.diagonal (fun i : K => (ell' i : ℂ))) =
-          conjStarAlgAut ℂ _ (star P)
-            (conjStarAlgAut ℂ _ P (Matrix.diagonal (fun i : K => (ell i : ℂ)))) := by
-              exact congrArg (conjStarAlgAut ℂ _ (star P)) hperm.symm
-        _ = conjStarAlgAut ℂ _ (star P * P)
-              (Matrix.diagonal (fun i : K => (ell i : ℂ))) := by
-              exact (conjStarAlgAut_mul_apply (star P) P _).symm
-        _ = Matrix.diagonal (fun i : K => (ell i : ℂ)) := by simp
-    rw [hrev]
-    exact hτ.isHermitian.spectral_theorem
-  have htrace : (trace (marginal t u v E)).re=1 := by
-    have hU : star (U : Matrix K K ℂ) * U=1 := coe_star_mul_self U
-    rw [hspec,rotate,conjStarAlgAut_apply,Matrix.trace_mul_cycle,hU,
-      Matrix.one_mul] at hτt
-    exact hτt
-  exact ⟨m,M,t,u,v,E,U,hm,hmM,rfl,ht,hu,hv,hs,htu,htv,hE,htrace,
-    hspec,⟨im,rfl⟩,⟨iM,rfl⟩,hmin,hmax⟩
+      (∀ z, hτ.isHermitian.eigenvalues z ≤ M) :=
+  C149.BoundaryReindex.ordered_spectral_decomposition_with_extrema τ hτ hτt
 
 #print axioms ordered_spectral_decomposition_exact
 

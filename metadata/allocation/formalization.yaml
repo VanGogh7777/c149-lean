@@ -2,11 +2,11 @@ version: v0.4
 project:
   name: Exact finite allocation for a repeated quantum helper spectrum
   description: Under the paper's sufficient anchor hypotheses, the leading profile of a repeated two-point
-    helper spectrum equals the finite allocation optimum for every nonnegative input rate. The helper repetition
-    count is fixed before the physical limit. The selected statements include the stated specializations at
-    the explicit rank controls. Under the sufficient anchor, the finite allocation reaches the contact line
-    exactly at the specified grid points on the closed contact interval. The formal results give the rounding
-    error uniformly on compact interior subsets and the positive leading rounding coefficient.
+    helper spectrum equals the finite allocation optimum for every nonnegative input rate. The helper
+    repetition count is fixed before the physical limit. The selected statements include the stated specializations
+    at the explicit rank controls. Under the sufficient anchor, the finite allocation reaches the contact
+    line exactly at the specified grid points on the closed contact interval. The formal results give
+    the rounding error uniformly on compact interior subsets and the positive leading rounding coefficient.
   authors:
   - Mark Gladden
   license: Apache-2.0
@@ -15,18 +15,18 @@ project:
 classification:
   arxiv:
   - quant-ph
-  - math-ph
   msc2020:
-  - 81P45
-  - 94A17
+  - 81P47
+  - 90C26
 sources:
 - title: Unequal-noise information profiles with a prescribed quantum helper spectrum
   authors:
   - Mark Gladden
-  type: original-proof
-  relationship: other
-  location: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section
-    6.2, pp. 6–7, and Appendix C.6 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  type: paper
+  relationship: formalizes
+  location: C149 v0.6, Theorem 4, §6, pp. 5–6, Eqs. (29)–(33), printed anchor and explicit rank controls
+    Eqs. (34)–(37), p. 6, §6.2, pp. 6–7, Eqs. (38)–(39), and Appendix C.6, p. 16. The auxiliary trace-loss
+    coefficient is in §6, Eq. (30), p. 5 and Appendix C.1, Lemma 1, pp. 12–13.
   note: States the repeated-spectrum allocation under the sufficient anchor and the finite-rank and rounding
     conclusions.
 - title: Two subspaces
@@ -45,8 +45,8 @@ sources:
   relationship: background
   note: The inverse-compression inequality in Appendix C.2 is an operator-Jensen application.
 status:
-  scope: Theorem 4 and the selected rank controls of §6.1. The contact-grid and rounding claims in §6.2 and
-    Appendix C.6.
+  scope: Theorem 4 and the selected rank controls of §6.1. The contact-grid and rounding claims in §6.2
+    and Appendix C.6.
   sorry_count: 0
   sorry_in_definitions: 0
 automation:
@@ -59,14 +59,14 @@ automation:
 fidelity:
   divergences: Positive N fixed before noise vanishes, repeated two-point spectrum, actual printed sufficient
     anchor. Explicit rank controls are specializations at the paper's controls and the crossing uniqueness
-    is local to the stated interval. Under the actual printed anchor. The grid equality uses the closed contact
-    interval, the uniform remainder uses compact interior subsets, and the large-N asymptotic follows the fixed-N
-    noise limit.
+    is local to the stated interval. Under the actual printed anchor. The grid equality uses the closed
+    contact interval, the uniform remainder uses compact interior subsets, and the large-N asymptotic
+    follows the fixed-N noise limit.
 review:
   status: agent-reviewed
   notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
-    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
-    and NanoDa comparison for each of its six configurations.
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed
+    Lean and NanoDa comparison for each of its six configurations.
 alignment:
   statements:
   - source: C149 v0.6, Theorem 4, section 6, p. 5, and explicit rank controls in section 6.1, p. 6; Section

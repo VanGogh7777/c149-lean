@@ -21,8 +21,12 @@ theorem rank_eq_of_matRange {J : Type*} [Fintype J] [DecidableEq J]
     A.rank=B.rank := by
   rw [rank_eq_finrank_matRange A, rank_eq_finrank_matRange B, h]
 
-theorem matRange_left_mul_eq {J : Type*} [Fintype J] [DecidableEq J]
-    (E : Matrix k k ℂ) (A : Matrix k I ℂ) (B : Matrix k J ℂ)
+/-- Left multiplication preserves equality of column ranges, including for a
+rectangular left factor. -/
+theorem matRange_left_mul_eq_of_range_eq {l a b : Type*}
+    [Fintype l] [DecidableEq l]
+    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
+    (E : Matrix l k ℂ) (A : Matrix k a ℂ) (B : Matrix k b ℂ)
     (h : matRange A=matRange B) : matRange (E*A)=matRange (E*B) := by
   apply le_antisymm
   · intro x hx
@@ -39,6 +43,12 @@ theorem matRange_left_mul_eq {J : Type*} [Fintype J] [DecidableEq J]
     refine ⟨z, ?_⟩
     simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_mul_same,
       LinearMap.comp_apply, hz]
+#print axioms matRange_left_mul_eq_of_range_eq
+
+theorem matRange_left_mul_eq {J : Type*} [Fintype J] [DecidableEq J]
+    (E : Matrix k k ℂ) (A : Matrix k I ℂ) (B : Matrix k J ℂ)
+    (h : matRange A=matRange B) : matRange (E*A)=matRange (E*B) :=
+  matRange_left_mul_eq_of_range_eq E A B h
 
 #print axioms rank_eq_finrank_matRange
 #print axioms rank_eq_of_matRange

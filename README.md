@@ -30,6 +30,9 @@ intake.
 | `comparator-optimizer.json` | [Optimizer](metadata/optimizer/formalization.yaml) |
 | `comparator-algebraic.json` | [Algebraic values](metadata/algebraic/formalization.yaml) |
 
+The proposed Apache-2.0 license covers the Lean code. The companion PDF is a
+private review copy with separate release terms.
+
 ## License and maintainer
 
 The Lean code and the included manuscript PDF are licensed under [Apache-2.0](LICENSE). Mark Gladden is the responsible maintainer.

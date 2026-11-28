@@ -59,22 +59,8 @@ theorem compression_mul (V : Matrix k j ℂ) (A B : Matrix k k ℂ)
 theorem matRange_left_mul_eq_rect {a b : Type*}
     [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
     (E : Matrix j k ℂ) (A : Matrix k a ℂ) (B : Matrix k b ℂ)
-    (h : matRange A=matRange B) : matRange (E*A)=matRange (E*B) := by
-  apply le_antisymm
-  · intro x hx
-    obtain ⟨y,rfl⟩ := hx
-    obtain ⟨z,hz⟩ := (show A.toEuclideanLin y ∈ matRange B from
-      h ▸ LinearMap.mem_range_self A.toEuclideanLin y)
-    refine ⟨z, ?_⟩
-    simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_mul_same,
-      LinearMap.comp_apply, hz]
-  · intro x hx
-    obtain ⟨y,rfl⟩ := hx
-    obtain ⟨z,hz⟩ := (show B.toEuclideanLin y ∈ matRange A from
-      h.symm ▸ LinearMap.mem_range_self B.toEuclideanLin y)
-    refine ⟨z, ?_⟩
-    simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_mul_same,
-      LinearMap.comp_apply, hz]
+    (h : matRange A=matRange B) : matRange (E*A)=matRange (E*B) :=
+  matRange_left_mul_eq_of_range_eq E A B h
 
 theorem compressed_range_eq_of_global_range (V : Matrix k j ℂ)
     (A B : Matrix k k ℂ) (hV : Vᴴ*V=1)

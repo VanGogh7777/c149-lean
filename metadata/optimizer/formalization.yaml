@@ -2,8 +2,8 @@ version: v0.4
 project:
   name: Simultaneous optimizer and nested dual for the leading profile
   description: For a fixed finite faithful helper, a single optimizer can be chosen with the stated almost-projective
-    effect and rate structure. The leading compatible-rate optimum is attained in the stated order of maximizing
-    the inner dual values.
+    effect and rate structure. The leading compatible-rate optimum is attained in the stated order of
+    maximizing the inner dual values.
   authors:
   - Mark Gladden
   license: Apache-2.0
@@ -11,18 +11,19 @@ project:
   - Mark Gladden
 classification:
   arxiv:
-  - quant-ph
-  - math-ph
+  - math.OC
   msc2020:
-  - 81P45
-  - 94A17
+  - 90C22
+  - 81P47
 sources:
 - title: Unequal-noise information profiles with a prescribed quantum helper spectrum
   authors:
   - Mark Gladden
-  type: original-proof
-  relationship: other
-  location: C149 v0.6, Appendix D.1–D.2, pp. 16–17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+  type: paper
+  relationship: formalizes
+  location: C149 v0.6, Appendix D.1–D.2, pp. 16–17, including Eqs. (59)–(61), for the simultaneous one-extra-rate
+    and almost-projective optimizer, its rank bound, and attained nested max-then-min with the scalar
+    dual at fixed generators.
   note: States the finite-dimensional optimizer reductions in Appendix D.1–D.2.
 - title: Asymptotic Error Rates in Quantum Hypothesis Testing
   authors:
@@ -47,16 +48,15 @@ automation:
     prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
   notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
 fidelity:
-  divergences: Positive-definite helper and nonnegative input budget, with 0 ≤ c < 1 and the stated
-    floor inequalities. The simultaneous optimizer assumes 0 ≤ alpha ≤ beta. One additional rate at most,
-    almost-projective comparison effect,
-    rank bound and attained nested max-then-min. The conclusion does not classify all extreme effects or swap
-    the optimizer and dual.
+  divergences: Positive-definite helper and nonnegative input budget, with 0 ≤ c < 1 and the stated floor
+    inequalities. The simultaneous optimizer assumes 0 ≤ alpha ≤ beta. One additional rate at most, almost-projective
+    comparison effect, rank bound and attained nested max-then-min. The conclusion does not classify all
+    extreme effects or swap the optimizer and dual.
 review:
   status: agent-reviewed
   notes: Internal statement-fidelity review matched the Challenge and Solution to the manuscript and accepted
-    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed Lean
-    and NanoDa comparison for each of its six configurations.
+    declarations. The pinned proof project passed a cold build, a standard-axiom audit, and a sandboxed
+    Lean and NanoDa comparison for each of its six configurations.
 alignment:
   statements:
   - source: C149 v0.6, Appendix D.1–D.2, pp. 16–17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
