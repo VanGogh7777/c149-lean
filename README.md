@@ -14,7 +14,6 @@ only and spells out the relevant definitions. The corresponding Solution
 provides the accepted proof under the same precise hypotheses.
 
 The matched article and printed locators are recorded in [SCOPE.md](SCOPE.md).
-This is a private validation snapshot.
 
 The companion is the [v0.6 article](paper/c149_manuscript_v0_6_finaldraft.pdf).
 The root metadata describes the prescribed-spectrum configuration. Each other
@@ -30,9 +29,7 @@ intake.
 | `comparator-optimizer.json` | [Optimizer](metadata/optimizer/formalization.yaml) |
 | `comparator-algebraic.json` | [Algebraic values](metadata/algebraic/formalization.yaml) |
 
-The proposed Apache-2.0 license covers the Lean code. The companion PDF is a
-private review copy with separate release terms.
-
 ## License and maintainer
 
-The Lean code and the included manuscript PDF are licensed under [Apache-2.0](LICENSE). Mark Gladden is the responsible maintainer.
+The [Apache-2.0 license](LICENSE) covers both the Lean code and the included
+C149 v0.6 manuscript PDF. Mark Gladden is the responsible maintainer.
