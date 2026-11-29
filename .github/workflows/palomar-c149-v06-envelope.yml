@@ -1,0 +1,19 @@
+name: Palomar preflight for C149 v0.6 Theorem 3 Envelope
+'on':
+  push:
+    branches:
+      - palomar-preflight-envelope
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
+    with:
+      repository: ${{ github.repository }}
+      commit: 80acd5b18440f4607b55dac3e2c68d7ad475aa17
+      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
+      request_id: c149v06env01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-envelope.json","formalization_metadata_path":"metadata/envelope/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
