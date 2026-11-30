@@ -1,0 +1,109 @@
+version: v0.4
+project:
+  name: Optimization and algebraic structure of the leading quantum information profile
+  description: Appendix D characterizes an attained optimizer and nested scalar dual for the finite capped-rate
+    leading profile. The same profile has a rational semialgebraic graph on the stated physical domain and
+    algebraic values for algebraic inputs.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Mark Gladden
+classification:
+  arxiv:
+  - math.OC
+  - math.AG
+  msc2020:
+  - 90C22
+  - 14P10
+  - 81P47
+sources:
+- title: Unequal-noise information profiles with a prescribed quantum helper spectrum
+  authors:
+  - Mark Gladden
+  type: paper
+  relationship: formalizes
+  location: C149 v0.6, Appendix D.1–D.3, pp. 16–17, including Eqs. (59)–(61).
+  note: States the optimizer and exact nested dual and the algebraic structure of the same leading profile.
+  id: https://github.com/VanGogh7777/c149-lean/blob/6c8692af7997d84c59712e14bc4d19ec93893386/paper/c149_manuscript_v0_6_finaldraft.pdf
+- title: Asymptotic Error Rates in Quantum Hypothesis Testing
+  authors:
+  - Koenraad M. R. Audenaert
+  - Michael Nussbaum
+  - Arleta Szkoła
+  - Frank Verstraete
+  type: paper
+  id: https://arxiv.org/abs/0708.4282v1
+  relationship: background
+  note: The positive-part variational formula in Appendix D.2 is the hypothesis-testing identity cited in
+    Eqs. (6)–(7) and Lemma 1.
+- title: 'Algorithms in Real Algebraic Geometry: A Survey'
+  authors:
+  - Saugata Basu
+  type: paper
+  id: https://arxiv.org/abs/1409.1534v1
+  relationship: background
+  note: Theorem 2.1 supplies quantifier-elimination context for the polynomial encoding in Appendix D.3.
+- title: 'Transcendental properties of entropy-constrained sets: Part II'
+  authors:
+  - Vjosa Blakaj
+  - Chokri Manai
+  type: paper
+  id: https://arxiv.org/abs/2302.09645v2
+  relationship: background
+  note: Finite-noise entropy geometry explains the distinction between the leading optimum and full entropy
+    level sets.
+status:
+  scope: Appendix D.1–D.3 on the specified finite-dimensional leading capped-rate model.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.35.0-rc4, pinned Mathlib, and Lean Lake Comparator
+    prompting_notes: AI systems contributed to the research and manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
+fidelity:
+  divergences: Positive-definite helper and nonnegative input budget, with 0 ≤ c < 1 and the stated floor
+    inequalities. The simultaneous optimizer assumes 0 ≤ alpha ≤ beta. One additional rate at most, almost-projective
+    comparison effect, rank bound and attained nested max-then-min. The conclusion does not classify all extreme
+    effects or swap the optimizer and dual. Fixed finite nonempty dimension and the leading capped-rate problem.
+    For algebraic values, the real and imaginary helper matrix entries and scalar controls and budget are
+    algebraic.
+review:
+  status: agent-reviewed
+  notes: The seven statements carry the two independently reviewed Appendix D scopes and their original definitions.
+    The combined Comparator checks the Solution using Lean and NanoDa.
+alignment:
+  statements:
+  - source: C149 v0.6, Appendix D.1–D.2, pp. 16–17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Optimizer.exists_simultaneous_optimizer_and_dual
+    module: SolutionAppendixD
+    status: proved
+  - source: C149 v0.6, Appendix D.1–D.2, pp. 16–17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Optimizer.profile_isGreatest_nestedDualValues
+    module: SolutionAppendixD
+    status: proved
+  - source: C149 v0.6, Appendix D.1–D.2, pp. 16–17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Optimizer.nativeFixedValue_isLeast_dual
+    module: SolutionAppendixD
+    status: proved
+  - source: C149 v0.6, Appendix D.1–D.2, pp. 16–17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.fixed_generator_dual
+    module: SolutionAppendixD
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Appendix D.1–D.2, pp. 16–17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149PortBinding.effect_sandwich
+    module: SolutionAppendixD
+    status: proved
+    note: Literal binding of the public definition to the formula in the Challenge.
+  - source: C149 v0.6, Appendix D.3, p. 17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Algebraic.graph_isRationalSemialgebraic
+    module: SolutionAppendixD
+    status: proved
+  - source: C149 v0.6, Appendix D.3, p. 17 (paper/c149_manuscript_v0_6_finaldraft.pdf).
+    lean: C149Pilot.Algebraic.profile_isAlgebraic
+    module: SolutionAppendixD
+    status: proved
