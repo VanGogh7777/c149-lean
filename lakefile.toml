@@ -66,3 +66,12 @@ name = "AuditQubit"
 
 [[lean_lib]]
 name = "AuditMain"
+
+[[lean_lib]]
+name = "ChallengeAppendixD"
+
+[[lean_lib]]
+name = "SolutionAppendixD"
+
+[[lean_lib]]
+name = "AuditAppendixD"

@@ -1,24 +1,22 @@
 # C149 selected formal claims
 
 The proof library uses Lean 4.35.0-rc4 and the locked Mathlib revision
-`1f414401f69059aa7eead47b53ee40bd38455eeb`. The module layout gives all six
-configurations access to one deduplicated proof tree.
+`1f414401f69059aa7eead47b53ee40bd38455eeb`. The configurations share one proof library.
 
 Build the library with `lake build C149Proofs`. To compare the leading
 prescribed-spectrum theorem, run `lake comparator --config comparator.json`.
-The qubit, envelope, allocation with rounding, optimizer and algebraic groups
-use `comparator-qubit.json`, `comparator-envelope.json`,
-`comparator-allocation.json`, `comparator-optimizer.json` and
-`comparator-algebraic.json` respectively. Each Challenge imports Mathlib
-only and spells out the relevant definitions. The corresponding Solution
-provides the accepted proof under the same precise hypotheses.
+The qubit, envelope, allocation with rounding, and Appendix D groups use
+`comparator-qubit.json`, `comparator-envelope.json`, `comparator-allocation.json`,
+and `comparator-appendix-d.json` respectively. Appendix D combines the
+optimizer and nested dual with the algebraic graph and value results for
+the same leading profile. Each Challenge imports Mathlib only and spells
+out the relevant definitions.
 
 The matched article and printed locators are recorded in [SCOPE.md](SCOPE.md).
 
 The companion is the [v0.6 article](paper/c149_manuscript_v0_6_finaldraft.pdf).
 The root metadata describes the prescribed-spectrum configuration. Each other
-configuration has its own metadata file under `metadata/` for future registry
-intake.
+configuration has its own metadata file under `metadata/`.
 
 | Comparator configuration | Metadata |
 | --- | --- |
@@ -26,8 +24,7 @@ intake.
 | `comparator-qubit.json` | [Qubit](metadata/qubit/formalization.yaml) |
 | `comparator-envelope.json` | [Envelope](metadata/envelope/formalization.yaml) |
 | `comparator-allocation.json` | [Allocation and rounding](metadata/allocation/formalization.yaml) |
-| `comparator-optimizer.json` | [Optimizer](metadata/optimizer/formalization.yaml) |
-| `comparator-algebraic.json` | [Algebraic values](metadata/algebraic/formalization.yaml) |
+| `comparator-appendix-d.json` | [Appendix D optimizer and algebraic profile](metadata/appendix-d/formalization.yaml) |
 
 ## License and maintainer
 
